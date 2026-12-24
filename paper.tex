@@ -1,0 +1,552 @@
+% The spectral radius of graph powers: two conjectures of Fan and Wang. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The spectral radius of graph powers: two conjectures of Fan and Wang}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[The spectral radius of graph powers]{The spectral radius of graph powers: two conjectures of Fan and Wang}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{05C50, 05C05, 05C12, 05C35}
+\keywords{spectral radius, square of a graph, graph power, unicyclic graph, tree, diameter}
+
+\begin{document}
+
+\begin{abstract}
+The $k$-th power $G^k$ of a connected graph $G$ joins two vertices if their distance in $G$ is at most $k$. Let
+$\rho(G^k)$ be its spectral radius. In 2014 Fan and Wang stated two conjectures on squares. The first one says that
+$\rho(U_n^2)<\rho(C_n^2)$ for $n\ge5$, where $C_n$ is the cycle with $n$ vertices and $U_n$ is a triangle with a path
+attached to it, also with $n$ vertices. The second one says that among all trees with $n$ vertices and diameter $d$ the
+square has the largest spectral radius if the tree is a path with all other vertices attached to its middle vertex. We
+prove both conjectures and extend them to all powers $k\ge2$. The proof of the first one is a table with five rows. It
+follows that $U_n$ is the only unicyclic graph with $n\ge k+3$ vertices and the smallest $\rho(G^k)$. In the second one
+the tree is the only extremal tree if $d\ge2k-2$, so in particular for squares. That it has the largest value for $k=2$
+can also be deduced from a theorem of Fan and Wang and a recent lemma of Sangeetha C and Das. The uniqueness and the case
+$k\ge3$ are new and answer a part of a question of the latter authors.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The conjectures}
+
+All graphs in this paper are finite, simple and connected. For a graph $G$ and an integer $k\ge1$ the \emph{$k$-th
+power} $G^k$ has the same vertices as $G$, and two different vertices are adjacent in $G^k$ if their distance in $G$ is at
+most $k$. The graph $G^2$ is called the \emph{square} of $G$. The \emph{spectral radius} $\rho(G)$ is the largest
+eigenvalue of the adjacency matrix of $G$.
+
+Let $P_n$ and $C_n$ be the path and the cycle with $n$ vertices. For $n\ge4$ let $U_n$ be the graph with $n$ vertices that
+consists of a triangle and a path with one end at a vertex of the triangle. For $2\le i\le d\le n-2$ let $T_{n,d}(i)$ be
+the tree that consists of a path $v_1v_2\cdots v_{d+1}$ and of $n-d-1$ further vertices, which are all joined to $v_i$. It
+has $n$ vertices and the diameter $d$. Let
+\[
+  B_{n,d}=T_{n,d}\bigl(\lfloor d/2\rfloor+1\bigr) .
+\]
+Here the further vertices are attached to a middle vertex of the path, see Figure~\ref{fig}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[v/.style={circle,draw,inner sep=1.4pt,font=\footnotesize},b/.style={circle,fill,inner sep=1.4pt}]
+  \node[v,label={left:$u$}] (u) at (0,0.6) {3};
+  \node[v,label={left:$w$}] (w) at (0,-0.6) {3};
+  \node[v,label={above:$v_1$}] (a1) at (1,0) {4};
+  \node[v,label={above:$v_2$}] (a2) at (2,0) {5};
+  \node[v,label={above:$v_3$}] (a3) at (3,0) {5};
+  \node[v,label={above:$v_4$}] (a4) at (4,0) {5};
+  \node[v,label={above:$v_5$}] (a5) at (5,0) {5};
+  \node[v,label={above:$v_6$}] (a6) at (6,0) {5};
+  \draw (u)--(w);
+  \draw (u)--(a1);
+  \draw (w)--(a1);
+  \draw (a1)--(a2)--(a3)--(a4)--(a5)--(a6);
+  \begin{scope}[xshift=7.6cm]
+  \foreach \i in {1,...,7} \node[b,label={below:$v_\i$}] (c\i) at (0.9*\i-0.9,0) {};
+  \foreach \i in {1,...,4} \node[b] (e\i) at (1.65+0.42*\i,0.9) {};
+  \draw (c1)--(c2)--(c3)--(c4)--(c5)--(c6)--(c7);
+  \foreach \i in {1,...,4} \draw (c4)--(e\i);
+  \end{scope}
+\end{tikzpicture}
+\caption{The graph $U_8$ with the numbers that prove Conjecture~\ref{conj1}, and the tree $B_{11,6}=T_{11,6}(4)$.}
+\label{fig}
+\end{figure}
+
+Fan and Wang \cite{FW} studied the spectral radius of squares. Among all graphs with $n\ge4$ vertices the path has the
+smallest $\rho(G^2)$ \cite[Corollary 3.6]{FW}. Among all \emph{unicyclic} graphs with $n\ge5$ vertices, that is, graphs
+with as many edges as vertices, only $U_n$ or $C_n$ can have the smallest $\rho(G^2)$ \cite[Theorem 4.4]{FW}. Among all
+trees with $n$ vertices and diameter $d$ only the trees $T_{n,d}(i)$ can have the largest $\rho(T^2)$
+\cite[Theorem 5.2]{FW}. (In the statement of this theorem the word \emph{minimizing} has to be read as
+\emph{maximizing}.) In the last two cases the final answer was left as a conjecture.
+
+\begin{conjecture}[Fan and Wang {\cite[Conjecture 1]{FW}}]\label{conj1}
+$\rho(U_n^2)<\rho(C_n^2)$ for all $n\ge5$.
+\end{conjecture}
+
+\begin{conjecture}[Fan and Wang {\cite[Conjecture 2]{FW}}]\label{conj2}
+Among all trees with $n$ vertices and diameter $d$ the tree $B_{n,d}$ has the largest $\rho(T^2)$.
+\end{conjecture}
+
+Fan and Wang checked the first conjecture for $n\le100$ by computer. For the graphs themselves the order is the other way
+round, because $\rho(C_n)=2<\rho(U_n)$. So the conjecture says that for unicyclic graphs the smallest spectral radius and
+the smallest spectral radius of the square belong to different graphs.
+
+\subsection{Results}
+
+We prove both conjectures and extend them to all powers.
+
+\begin{theorem}\label{thm:cycle}
+Let $k\ge2$ and $n\ge k+3$. Then $\rho(U_n^k)<\rho(C_n^k)$.
+\end{theorem}
+
+For $n\le k+2$ both powers are complete graphs. The case $k=2$ is Conjecture~\ref{conj1}. Its proof is Table~\ref{tab} in
+Section~\ref{sec:cycle}.
+
+\begin{corollary}\label{cor}
+Let $k\ge2$ and $n\ge k+3$. Among all unicyclic graphs $G$ with $n$ vertices the graph $U_n$ is the only one with the
+smallest $\rho(G^k)$.
+\end{corollary}
+
+\begin{theorem}\label{thm:trees}
+Let $k\ge2$ and $2\le d\le n-2$. Every tree $T$ with $n$ vertices and diameter $d$ satisfies
+\[
+  \rho(T^k)\le\rho(B_{n,d}^k) .
+\]
+If $d\ge2k-2$, then equality holds only if $T$ is isomorphic to $B_{n,d}$.
+\end{theorem}
+
+For $k=2$ the condition $d\ge2k-2$ is always satisfied. So Conjecture~\ref{conj2} is true, and the extremal tree is
+unique. For $k\ge3$ the condition cannot be dropped: if $3\le d\le2k-3$ and $n\ge d+3$, then there is another tree with the
+same $k$-th power as $B_{n,d}$. We show this at the end of Section~\ref{sec:trees}.
+
+\subsection{What was known and what is new}
+
+We know of no earlier proof of Conjecture~\ref{conj1}. For Conjecture~\ref{conj2} this is different. Recently Sangeetha C
+and Das \cite{SD} proved that for every $k$ the path has the smallest $\rho(G^k)$ among all graphs with $n$ vertices. Their
+Lemma 3.1 is about a tree with two pendant paths at the same vertex. If the end vertex of the shorter one is moved to the
+end of the longer one, then $\rho(T^k)$ does not increase. The same holds for two paths of the same length. For the trees
+$T_{n,d}(i)$ this means that
+\begin{equation}\label{eq:SD}
+  \rho\bigl(T_{n,d}(i)^k\bigr)\le\rho\bigl(T_{n,d}(i+1)^k\bigr)\qquad\text{for }2\le i\le\tfrac d2 .
+\end{equation}
+For $k=2$, this and \cite[Theorem 5.2]{FW} together show that $B_{n,d}$ has the largest value in Conjecture~\ref{conj2}.
+This consequence is not stated in \cite{SD}, and \cite{FW} is not mentioned there. New in Theorem~\ref{thm:trees} are the
+uniqueness, for every $k$, and the reduction to the trees $T_{n,d}(i)$ for $k\ge3$. For the uniqueness we have to know when
+\eqref{eq:SD} is a strict inequality. We use another method for this, which also gives a new proof of \eqref{eq:SD}.
+Corollary~\ref{cor} for $k\ge3$ is also new. There we use Lemma 3.1 of \cite{SD}.
+
+Question 5.3 in \cite{SD} asks for the extremal trees with given maximum degree, diameter or matching number, for
+$\rho(T^k)$ and for the largest eigenvalue of the distance matrix of $T^k$. Theorem~\ref{thm:trees} answers the part about
+the largest $\rho(T^k)$ for given diameter. The trees with given diameter and the largest $\rho(T)$, which is the case
+$k=1$, were determined by Guo and Shao \cite{GS}. Chen, Li, Wang and Meng \cite{CLWM} studied squares with the matrices
+$\alpha\Delta+(1-\alpha)A$ in place of the adjacency matrix $A$, where $\Delta$ is the diagonal matrix of the degrees.
+According to the abstract, their paper has bounds for all graphs and finds the three largest values for trees. The full
+text was not accessible to us.
+
+\section{The cycle and the triangle with a path}\label{sec:cycle}
+
+We use two standard facts.
+
+\begin{lemma}\label{lem:standard}
+Let $H$ be a connected graph with the adjacency matrix $A$.
+\begin{enumerate}
+\item[(a)] If $H'$ is a subgraph of $H$ and $H'\ne H$, then $\rho(H')<\rho(H)$.
+\item[(b)] Let $r$ be a real number and $y$ a vector with positive entries such that every entry of $Ay$ is at most the
+corresponding entry of $ry$, and at least one entry is smaller. Then $\rho(H)<r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a) see \cite[Lemma 2.2]{FW}. For (b) let $x$ be an eigenvector of $A$ for $\rho(H)$ with positive entries. Then
+$\rho(H)\,x\T y=x\T Ay<r\,x\T y$, and $x\T y>0$.
+\end{proof}
+
+Let $u$ and $w$ be the two vertices of the triangle in $U_n$ that do not lie on the path, and let $v_1,v_2,\dots,v_{n-2}$
+be the vertices of the path, where $v_1$ lies in the triangle. The distance of $u$ and $w$ is $1$, the distance of $u$ or
+$w$ and $v_i$ is $i$, and the distance of $v_i$ and $v_j$ is $|i-j|$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lclcc}
+\toprule
+vertex & number & neighbors in $U_n^2$ & sum at the neighbors & $4\times$ number\\
+\midrule
+$u$ (and $w$) & $3$ & $w,\,v_1,\,v_2$ & $3+4+5=12$ & $12$\\
+$v_1$ & $4$ & $u,\,w,\,v_2,\,v_3$ & $3+3+5+5=16$ & $16$\\
+$v_2$ & $5$ & $u,\,w,\,v_1,\,v_3,\,v_4$ & $3+3+4+5+5=20$ & $20$\\
+$v_3$ & $5$ & $v_1,\,v_2,\,v_4,\,v_5$ & $4+5+5+5=19$ & $20$\\
+$v_i$, $i\ge4$ & $5$ & $v_{i-2},\,v_{i-1},\,v_{i+1},\,v_{i+2}$ & $5+5+5+5=20$ & $20$\\
+\bottomrule
+\end{tabular}
+\caption{The proof of Conjecture~\ref{conj1}. If a neighbor does not exist, because the path is too short, the sum is
+smaller.}
+\label{tab}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle} for $k=2$]
+We give the number $3$ to $u$ and $w$, the number $4$ to $v_1$ and the number $5$ to all other vertices.
+Table~\ref{tab} shows that for every vertex the sum of the numbers at its neighbors in $U_n^2$ is at most four times its
+own number. For the last vertex of the path the sum is smaller. So $\rho(U_n^2)<4$ by Lemma~\ref{lem:standard}(b). For
+$n\ge5$ every vertex of $C_n^2$ has four neighbors, and $\rho(C_n^2)=4$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cycle} for all $k\ge2$]
+Let $a=k^2-1$ and $c=(k-1)(2k+1)=2k^2-k-1$. We give the number $a$ to $u$ and $w$, the number $c-1$ to
+$v_1,\dots,v_{k-1}$, and the number $c$ to all other vertices of the path. For $k=2$ these are the numbers $3$, $4$, $5$
+from above. For every vertex let $\Sigma$ be the sum of the numbers at its neighbors in $U_n^k$. We show that $\Sigma$ is
+at most $2k$ times the number at the vertex itself. Note that the path has $n-2\ge k+1$ vertices.
+
+\emph{The vertices $u$ and $w$.} The neighbors of $u$ are $w$ and $v_1,\dots,v_k$. So
+\[
+  \Sigma=a+(k-1)(c-1)+c=a+kc-(k-1)=a+(k-1)(2k^2+k-1)=a+(2k-1)(k-1)(k+1)=2ka .
+\]
+The same holds for $w$.
+
+\emph{The vertices $v_i$ with $1\le i\le k-1$.} The neighbors are $u$, $w$, the other $k-2$ of the vertices
+$v_1,\dots,v_{k-1}$, and those of the vertices $v_k,\dots,v_{k+i}$ that exist. These are at most $i+1\le k$. So
+\[
+  \Sigma\le2a+(k-2)(c-1)+kc=2k(c-1)-(2k+1)(k-2)\le2k(c-1) .
+\]
+
+\emph{The vertex $v_k$.} The neighbors are $u$, $w$, $v_1,\dots,v_{k-1}$ and at most $k$ vertices with the number $c$. So
+$\Sigma\le2a+(k-1)(c-1)+kc=2kc$, because $2a-(k-1)=c$.
+
+\emph{The vertices $v_i$ with $i\ge k+1$.} They are not adjacent to $u$ and $w$ and have at most $2k$ neighbors. So
+$\Sigma\le2kc$. The last vertex $v_{n-2}$ has only $k$ neighbors, and there $\Sigma\le kc<2kc$.
+
+By Lemma~\ref{lem:standard}(b) we have $\rho(U_n^k)<2k$. If $n\ge2k+1$, then every vertex of $C_n^k$ has $2k$ neighbors, so
+$\rho(C_n^k)=2k$, and the theorem is proved. If $k+3\le n\le2k$, then $C_n^k$ is a complete graph, because no distance in
+$C_n$ is larger than $n/2$. But $U_n^k$ is not complete, because the distance of $u$ and $v_{n-2}$ is $n-2>k$. So the
+theorem follows from Lemma~\ref{lem:standard}(a).
+\end{proof}
+
+\section{Trees with given diameter}\label{sec:trees}
+
+In this section we prove Theorem~\ref{thm:trees}. Let $k\ge2$ and $2\le d\le n-2$ be fixed. We write $T(i)$ for
+$T_{n,d}(i)$ and put $m=n-d-1\ge1$. For a path $v_1\cdots v_{d+1}$, an index $j$ and an integer $l$ let $W_l(j)$ be the set
+of all vertices $v_h$ of the path with $|h-j|\le l$. It is empty for $l<0$.
+
+\subsection{Reduction to the trees \texorpdfstring{$T(i)$}{T(i)}}
+
+\begin{lemma}\label{lem:reduction}
+Let $T$ be a tree with $n$ vertices and diameter $d$. Then there is an $i\in\{2,\dots,d\}$ with
+$\rho(T^k)\le\rho(T(i)^k)$. If $d\ge2k-2$ and $T$ is not isomorphic to any of the trees $T(2),\dots,T(d)$, then there is
+such an $i$ with $\rho(T^k)<\rho(T(i)^k)$.
+\end{lemma}
+
+\begin{proof}
+Let $v_1\cdots v_{d+1}$ be a longest path in $T$, and let $x$ be the eigenvector of the adjacency matrix $A(T^k)$ for
+$\rho(T^k)$ that has positive entries and length $1$. For a set $W$ of vertices we write $x(W)$ for the sum of the entries
+of $x$ in $W$. We choose $i\in\{2,\dots,d\}$ such that $x(W_{k-1}(i))$ is as large as possible. The $m$ vertices of $T$
+that do not lie on the path are called the \emph{outer} vertices.
+
+Let $z$ be an outer vertex, let $v_j$ be the vertex of the path that is closest to $z$, and let $h\ge1$ be the distance of
+$z$ and $v_j$. Then the distance of $z$ and $v_l$ is $h+|l-j|$ for every $l$, and $2\le j\le d$, because otherwise there
+would be a longer path. So the neighbors of $z$ in $T^k$ that lie on the path form the set $W_{k-h}(j)$, and
+\begin{equation}\label{eq:windows}
+  x(W_{k-h}(j))\le x(W_{k-1}(j))\le x(W_{k-1}(i)) .
+\end{equation}
+
+We use the path and the outer vertices of $T$ also as the vertices of $T(i)$, where all outer vertices are joined to $v_i$.
+In $T(i)^k$ every outer vertex is adjacent to the vertices in $W_{k-1}(i)$ and to all other outer vertices, because these
+have the distance $2\le k$. Between vertices of the path both powers have the same edges. Hence
+$x\T A(T(i)^k)x-x\T A(T^k)x$ is the sum of the numbers $2x_z\bigl(x(W_{k-1}(i))-x(W_{k-h}(j))\bigr)$ over all outer
+vertices $z$, with $h$ and $j$ as above, and of the numbers $2x_zx_{z'}$ over all pairs of outer vertices $z,z'$ that are
+not adjacent in $T^k$. By \eqref{eq:windows} all these numbers are nonnegative. So
+\begin{equation}\label{eq:Rayleigh}
+  \rho(T(i)^k)\ge x\T A(T(i)^k)x\ge x\T A(T^k)x=\rho(T^k) .
+\end{equation}
+
+Now let $d\ge2k-2$, and suppose that $\rho(T(i)^k)=\rho(T^k)$. We show that $T$ is isomorphic to $T(i)$. Equality in
+\eqref{eq:Rayleigh} implies equality in \eqref{eq:windows} for every outer vertex $z$. Since the entries of $x$ are
+positive, this gives $W_{k-h}(j)=W_{k-1}(j)$. If $h\ge2$, then this is only possible if $W_{k-h}(j)$ is the whole path.
+Then $j-1\le k-h$ and $d+1-j\le k-h$, so $d\le2(k-h)\le2k-4$, a contradiction. So $h=1$, and every outer vertex is joined
+to a vertex $v_j$ of the path.
+
+By \eqref{eq:Rayleigh} the quadratic form of $A(T(i)^k)$ has its maximum on the unit sphere at $x$. So $x$ is also an
+eigenvector of $A(T(i)^k)$, for the same eigenvalue, and $A(T(i)^k)x=A(T^k)x$. For a vertex $v_l$ of the path this equation
+says that the entries of $x$ at the outer vertices that are adjacent to $v_l$ have the same sum in both powers. In
+$T(i)^k$ these are all outer vertices if $v_l\in W_{k-1}(i)$, and there are none otherwise. As the entries are positive, the
+same must be true in $T^k$. Hence $W_{k-1}(j)=W_{k-1}(i)$ for every $v_j$ that is joined to an outer vertex.
+
+Suppose that $j<i$ for one of them. If $v_1$ did not lie in $W_{k-1}(i)$, then the first vertex of $W_{k-1}(i)$ would be
+$v_{i-k+1}$, and $W_{k-1}(j)$ would contain a vertex before it. So $v_1\in W_{k-1}(i)$, that is, $i-1\le k-1$. In the same
+way $v_{d+1}\in W_{k-1}(j)$, that is, $d+1-j\le k-1$. The sum of these inequalities is $d+i-j\le2k-2$, and so
+$d\le2k-3$, a contradiction. The case $j>i$ is symmetric. So all outer vertices are joined to $v_i$.
+\end{proof}
+
+\subsection{An equation for the spectral radius}
+
+Let $A$ be the adjacency matrix of the $k$-th power of the path $v_1\cdots v_{d+1}$, and let $\rho_0$ be its largest
+eigenvalue. For a number $r$ we write $r-A$ for the matrix $rI-A$. If $r>\rho_0$, then $r-A$ is positive definite, and the
+entries of the inverse matrix $(r-A)^{-1}=\sum_{t\ge0}A^t/r^{t+1}$ are nonnegative. For $2\le i\le d$ let $u_i$ be the
+vector on the path that is $1$ on $W_{k-1}(i)$ and $0$ elsewhere, and let
+\[
+  g_i(r)=u_i\T(r-A)^{-1}u_i\qquad(r>\rho_0) .
+\]
+
+\begin{lemma}\label{lem:equation}
+Let $r_i=\rho(T(i)^k)$. Then $r_i>\rho_0$ and $r_i-m+1=m\,g_i(r_i)$. If $g_j(r_i)\ge g_i(r_i)$, then $r_j\ge r_i$, and if
+$g_j(r_i)>g_i(r_i)$, then $r_j>r_i$.
+\end{lemma}
+
+\begin{proof}
+The $k$-th power of the path is a proper subgraph of $T(i)^k$, so $r_i>\rho_0$ by Lemma~\ref{lem:standard}(a). Take the
+eigenvector of $T(i)^k$ for $r=r_i$ with positive entries. It is unique up to a factor, and the $m$ outer vertices can be
+permuted, so it has the same entry $s$ at all of them. Let $y$ be its part on the path. The equations for the eigenvector
+are
+\[
+  rs=(m-1)s+u_i\T y,\qquad ry=Ay+ms\,u_i .
+\]
+The second one gives $y=ms\,(r-A)^{-1}u_i$. We insert this in the first one, divide by $s$ and get $r-m+1=m\,g_i(r)$.
+
+The function $h_j(r)=m\,g_j(r)-(r-m+1)$ is strictly decreasing for $r>\rho_0$, because the derivative of $g_j$ is
+$-|(r-A)^{-1}u_j|^2$. We have $h_j(r_j)=0$ and $h_i(r_i)=0$. If $g_j(r_i)\ge g_i(r_i)$, then
+$h_j(r_i)\ge h_i(r_i)=0=h_j(r_j)$, and so $r_i\le r_j$. With strict inequalities we get $r_i<r_j$.
+\end{proof}
+
+\subsection{Two neighboring trees}
+
+\begin{lemma}\label{lem:compare}
+Let $2\le i\le d/2$ and $r>\rho_0$. If $i\le d+1-k$, then $g_i(r)<g_{i+1}(r)$. If $i\ge d+2-k$, then
+$g_i(r)=g_{i+1}(r)$.
+\end{lemma}
+
+\begin{proof}
+Let $p=i-1$ and $q=d+1-i$ be the numbers of vertices of the path before and after $v_i$. Then $p+q=d$ and
+$q-p=d+2-2i\ge2$. If $i\ge d+2-k$, then $p<p+1<q\le k-1$, so $W_{k-1}(i)$ and $W_{k-1}(i+1)$ are both the whole path.
+Hence $u_i=u_{i+1}$ and $g_i=g_{i+1}$. From now on let $i\le d+1-k$, that is, $q\ge k$.
+
+\emph{Two extensions of one path.} We use integers as names for the vertices of paths. If $v_i$ gets the name $0$, then the
+path becomes the interval $\{-p,\dots,q\}$, and $u_i$ is $1$ at the integers $b$ with $|b|\le k-1$ and $0$ elsewhere. If
+$v_{i+1}$ gets the name $0$, then the path becomes $\{-p-1,\dots,q-1\}$, and $u_{i+1}$ is described in the same way. Both
+intervals arise from
+\[
+  I=\{-p,\dots,q-1\},
+\]
+which has $d$ elements, if one element is added, namely $q$ or $-p-1$. Let $A_I$ be the adjacency matrix of the $k$-th
+power of the path on $I$. It is a principal submatrix of $A$, so its eigenvalues are at most $\rho_0<r$. For $b\in I$ let
+$u(b)=1$ if $|b|\le k-1$ and $u(b)=0$ otherwise. The vector $f=(r-A_I)^{-1}u$ has nonnegative entries.
+
+Let $z$ be one of the two new elements, let $e=1$ if $|z|\le k-1$ and $e=0$ otherwise, let $\sigma$ be the vector on $I$
+that is $1$ at the neighbors of $z$ and $0$ elsewhere, and let $\delta=r-\sigma\T(r-A_I)^{-1}\sigma$. We solve the linear
+equations
+\[
+  (r-A_I)y-\eta\sigma=u,\qquad r\eta-\sigma\T y=e
+\]
+for the vector $y$ on $I$ and the number $\eta$ at $z$. The first one gives $y=f+\eta(r-A_I)^{-1}\sigma$, and then the
+second one gives $\eta\delta=e+\sigma\T f$. So
+\begin{equation}\label{eq:block}
+  u\T y+e\eta=u\T f+\eta\,(\sigma\T f+e)=u\T f+\frac{(e+\sigma\T f)^2}\delta .
+\end{equation}
+Here $\delta>0$, because $1/\delta$ is a diagonal entry of the inverse of a positive definite matrix. For $z=q$ the left
+side is $g_i(r)$, and for $z=-p-1$ it is $g_{i+1}(r)$.
+
+\emph{The reflection.} The map $b\mapsto b'=q-1-p-b$ is a reflection of $I$. It is an automorphism of the $k$-th power of
+the path on $I$, and it exchanges the neighbors of $q$ in $I$ with the neighbors of $-p-1$ in $I$. So $\delta$ is the same
+number for both choices of $z$. Let $S$ be the set of the neighbors of $-p-1$ in $I$. It consists of the first $\min(k,d)$
+elements of $I$. Let $D(b)=f(b)-f(b')$ for $b\in I$. Since $q\ge k$, we have $e=0$ for $z=q$. Let $\varepsilon$ be the value
+of $e$ for $z=-p-1$, so $\varepsilon=1$ if $p+1\le k-1$ and $\varepsilon=0$ otherwise. The numbers $e+\sigma\T f$ are
+nonnegative, so by \eqref{eq:block} we have to show that
+\begin{equation}\label{eq:goal}
+  \varepsilon+\sum_{b\in S}D(b)>0 .
+\end{equation}
+
+\emph{The left half.} Let $c=(q-1-p)/2$ be the center of the reflection. It is positive. Let $L$ be the set of all $b\in I$
+with $b<c$. We show that
+\begin{equation}\label{eq:D}
+  D(b)\ge0\qquad\text{for all }b\in L .
+\end{equation}
+This implies that the sum in \eqref{eq:goal} is nonnegative. For if $b$ and $b'$ both lie in $S$, then $D(b)+D(b')=0$, and
+$D(c)=0$ if $c\in I$. What remains is a sum over elements of $L$, because $S$ contains with every element all smaller ones.
+
+For the proof of \eqref{eq:D} let $u'(b)=u(b')$. The equation $(r-A_I)f=u$ and its reflection show that
+$(r-A_I)D=u-u'$. We write this equation for $b\in L$ and combine the terms with $D(l)$ and $D(l')=-D(l)$ for $l\in L$. This
+gives
+\begin{equation}\label{eq:half}
+  rD(b)-\sum_{l\in L}B(b,l)D(l)=u(b)-u(b')\qquad(b\in L),
+\end{equation}
+where $B(b,l)=A_I(b,l)-A_I(b,l')$. We need three properties.
+
+(i) \emph{For $b\ne l$ the entry $B(b,l)$ is $0$ or $1$, and $B(b,b)$ is $0$ or $-1$.} The second part is clear. We have
+$l'-b=(c-l)+(c-b)>|l-b|$. So if $b$ and $l'$ are adjacent, then $l'-b\le k$ and $|l-b|<k$, and for $b\ne l$ the elements $b$
+and $l$ are adjacent as well.
+
+(ii) \emph{All eigenvalues of $B$ are smaller than $r$.} If $By=\beta y$, then we extend $y$ to $I$ by $y(l')=-y(l)$, and by
+$y(c)=0$ if $c\in I$. The result is an eigenvector of $A_I$ for the eigenvalue $\beta$. So $\beta\le\rho_0<r$.
+
+(iii) \emph{$u(b)\ge u(b')$ for all $b\in L$.} We have $b'=2c-b$ and $0<c<b'$. So $b<b'$ and $-b<b'$, that is, $|b|<b'$.
+Hence $u(b')=1$ implies $u(b)=1$.
+
+By (i) the matrix $B+1$, where $1$ stands for the identity matrix, is symmetric and has nonnegative entries. So no
+eigenvalue of $B+1$ has a larger absolute value than the largest eigenvalue, which is smaller than $r+1$ by (ii). Therefore
+\begin{equation}\label{eq:series}
+  (r-B)^{-1}=\bigl((r+1)-(B+1)\bigr)^{-1}=\sum_{t\ge0}\frac{(B+1)^t}{(r+1)^{t+1}}
+\end{equation}
+has nonnegative entries. Now \eqref{eq:D} follows from \eqref{eq:half} and (iii).
+
+\emph{The strict inequality.} If $p+1\le k-1$, then $\varepsilon=1$, and \eqref{eq:goal} holds. Let $p\ge k-1$. Then
+$q\ge p+2\ge k+1$, so $d\ge2k$ and $S=\{-p,\dots,-p+k-1\}$. This set does not contain the last element $(-p)'=q-1$ of $I$.
+So $D(-p)$ is not cancelled in \eqref{eq:goal}, and it is enough to show that $D(-p)>0$.
+
+Let $b_0=-(k-1)$. It lies in $L$, because $-p\le b_0<0$. We have $u(b_0)=1$, and $u(b_0')=0$ because $b_0'=2c+k-1>k-1$. For
+$-p\le b<b_0$ the elements $b$ and $b+1$ are adjacent, while the distance of $b$ and $(b+1)'$ is
+$2c-1-2b\ge2c-1+2k>k$. So $B(b,b+1)=1$. Hence the entry of $(B+1)^t$ in the row $-p$ and the column $b_0$ is positive for
+$t=b_0+p$. By \eqref{eq:series} the corresponding entry of $(r-B)^{-1}$ is positive, and \eqref{eq:half} with (iii) gives
+$D(-p)>0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:trees}}
+
+The trees $T(i)$ and $T(d+2-i)$ are isomorphic, since the path can be read in the other direction. So every tree $T(i)$ is
+isomorphic to one with $2\le i\le\lfloor d/2\rfloor+1$. By Lemmas~\ref{lem:equation} and~\ref{lem:compare} we have
+$\rho(T(i)^k)\le\rho(T(i+1)^k)$ for $2\le i\le d/2$. Hence $\rho(T(i)^k)\le\rho(B_{n,d}^k)$ for all $i$, and
+Lemma~\ref{lem:reduction} gives $\rho(T^k)\le\rho(B_{n,d}^k)$ for every tree $T$ with $n$ vertices and diameter $d$.
+
+Let $d\ge2k-2$. For $2\le i\le d/2$ we have $k\le\frac d2+1\le d+1-i$, so $i\le d+1-k$, and the inequality between $T(i)$
+and $T(i+1)$ is strict. So $\rho(T(i)^k)<\rho(B_{n,d}^k)$ if $T(i)$ is not isomorphic to $B_{n,d}$. If $T$ is not
+isomorphic to any $T(i)$, then $\rho(T^k)<\rho(B_{n,d}^k)$ by the second part of Lemma~\ref{lem:reduction}. \qed
+
+\subsection{The condition \texorpdfstring{$d\ge2k-2$}{d >= 2k-2}}
+
+Let $3\le d\le2k-3$ and $n\ge d+3$. Then $k\ge3$. In $B_{n,d}^k$ every outer vertex is adjacent to all other vertices,
+because on each side of the vertex $v_i$ with $i=\lfloor d/2\rfloor+1$ the path has at most $\lceil d/2\rceil\le k-1$
+vertices. Now choose an index $i$ with $2\le i\le d-1$ and $d+2-k\le i\le k-1$. Such an $i$ exists. Let $T$ be the tree
+that consists of the path $v_1\cdots v_{d+1}$, of $n-d-2$ vertices joined to $v_i$ and of one vertex joined to $v_{i+1}$. It
+has the diameter $d$. All vertices of the path have at most the distance $k-1$ from $v_i$ and from $v_{i+1}$, and the
+distance between two outer vertices is $2$ or $3$. So $T^k$ is the same graph as $B_{n,d}^k$. But $T$ has two vertices of
+degree at least $3$, and $B_{n,d}$ has only one. So in this case $B_{n,d}$ is not the only tree with the largest value.
+
+\section{All unicyclic graphs}\label{sec:unicyclic}
+
+For $n\ge4$ let $D_n=T_{n,n-2}(2)$. This is a path $v_1v_2\cdots v_{n-1}$ with one more leaf $w$ joined to $v_2$. The leaves
+$v_1$ and $w$ have the distance $2$. If we join them by an edge, we get the graph $U_n$, and all other distances stay the
+same. So
+\begin{equation}\label{eq:DU}
+  D_n^k=U_n^k\qquad\text{for all }k\ge2 .
+\end{equation}
+
+\begin{lemma}\label{lem:second}
+Let $k\ge2$ and $n\ge k+3$, and let $T$ be a tree with $n$ vertices that is not a path. Then $\rho(T^k)\ge\rho(D_n^k)$. If
+$k\ge3$, then equality holds only if $T$ is isomorphic to $D_n$.
+\end{lemma}
+
+\begin{proof}
+We use the moves of Sangeetha C and Das. Let $v$ be a vertex of a tree with two pendant paths $v,x_1,\dots,x_a$ and
+$v,y_1,\dots,y_b$, where $a\ge b\ge1$. This means that $x_a$ and $y_b$ are leaves and that all other $x_i$ and $y_i$ have
+degree $2$. The move takes the leaf $z=y_b$ away from its neighbor $q_0$, which is $y_{b-1}$ or, for $b=1$, the vertex $v$,
+and joins it to $x_a$. By \cite[Lemma 3.1]{SD} no move makes $\rho(T^k)$ larger, and by the proof of
+\cite[Proposition 3.4]{SD} there are trees $T=T_0,T_1,\dots,T_s=P_n$, each of which arises from the one before by a move,
+such that only the last one is a path.
+
+If we remove from $T_{s-1}$ the vertex that is moved last, a path with $n-1$ vertices is left. So $T_{s-1}$ is one of the
+trees $T_{n,n-2}(i)$, and we may assume that $2\le i\le n/2$. By Lemmas~\ref{lem:equation} and~\ref{lem:compare} for $d=n-2$
+we have $\rho(T_{s-1}^k)\ge\rho(D_n^k)$. Equality holds only for $i=2$, because the step from $i=2$ to $i=3$ is strict:
+$2\le d+1-k$. This proves the first statement, and for the second one we may assume that $T_{s-1}=D_n$. Let $k\ge3$, so
+$n\ge6$, and let $T$ be not isomorphic to $D_n$. All moves in $D_n$ lead to $P_n$. So $s\ge2$, and $T''=T_{s-2}$ is not
+isomorphic to $D_n$. We show that $\rho(T''^k)>\rho(D_n^k)$.
+
+In the proof of \cite[Lemma 3.1]{SD} for the move from $T''$ to $D_n$, some entries of the positive eigenvector of $D_n^k$
+are exchanged on the path between $q_0$ and $x_a$, the other entries stay the same, and the quadratic form of $T''^k$ at the
+new vector of length $1$ is at least $\rho(D_n^k)$. It is larger if there is a vertex outside this path whose distance from
+$q_0$ is at most $k-1$ and whose distance from $x_a$ is at least $k$, because this vertex is adjacent to $z$ in $T''^k$ and
+not in $D_n^k$. The same argument is used in the proof of \cite[Lemma 3.3]{SD}. So we have to find such a vertex.
+
+In $D_n$ the vertex $x_a$ has degree $2$, while $v_1$ and $w$ are joined to a vertex of degree $3$. So $z=v_{n-1}$ and
+$x_a=v_{n-2}$. The vertices $x_1,\dots,x_a$ have at most degree $2$ in $D_n$, so $v_2$ is none of them, and $v=v_j$ with
+$2\le j=n-2-a\le n-3$.
+
+If $b=1$, then $q_0=v_j$. The distances of the vertices $v_1,\dots,v_{j-1},w$ from $v_j$ are the numbers $1,\dots,j-1$, and
+their distances from $x_a$ are larger by $a$. Since $n\ge k+3$, we have $k-a\le j-1$. So one of these vertices has the
+distance $\max(1,k-a)$ from $v_j$, and it is as desired.
+
+If $b\ge2$, then $y_1,\dots,y_{b-1}$ is a pendant path at $v_j$ in $D_n$ that does not contain $v_{j+1}$. For $j\ge3$ it would
+contain $v_2$, which has degree $3$. So $j=2$, $b=2$, and $q_0=y_1$ is one of the leaves $v_1$ and $w$. The other one of
+these two leaves has the distance $2\le k-1$ from $q_0$ and the distance $n-3\ge k$ from $x_a$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor}]
+Let $G$ be a unicyclic graph with $n$ vertices that is not isomorphic to $U_n$. We have to show that
+$\rho(G^k)>\rho(U_n^k)$. For $k=2$ this follows from Theorem~\ref{thm:cycle}, since only $U_n$ or $C_n$ can have the
+smallest value by \cite[Theorem 4.4]{FW}. Let $k\ge3$. For $G=C_n$ we use Theorem~\ref{thm:cycle} again.
+
+If $G$ is not a cycle, then a vertex of its cycle has degree at least $3$. We remove an edge of the cycle that does not
+contain this vertex. What remains is a spanning tree $T$ of $G$ that is not a path. Distances in $T$ are not smaller than
+distances in $G$, so $T^k$ is a subgraph of $G^k$. With Lemma~\ref{lem:second} and \eqref{eq:DU} we get
+\[
+  \rho(G^k)\ge\rho(T^k)\ge\rho(D_n^k)=\rho(U_n^k) .
+\]
+Suppose that both are equalities. Then $T$ is isomorphic to $D_n$, and $G^k=T^k$ by Lemma~\ref{lem:standard}(a). So we may
+assume that $G$ arises from $D_n$ if two vertices $x$ and $y$ with a distance $l\ge2$ are joined by an edge. They are not the
+leaves $v_1$ and $w$, because $G$ is not isomorphic to $U_n$. So $x$ and $y$ lie on a path $R$ in $D_n$ with $n-1$ vertices.
+If $l>k$, then $x$ and $y$ are adjacent in $G^k$ and not in $D_n^k$, a contradiction. If $l\le k$, then $R$ has a part with
+$k+1$ edges that contains $x$ and $y$, because $R$ has $n-2\ge k+1$ edges. The ends of this part have the distance $k+1$ in
+$D_n$ and at most the distance $k+1-(l-1)\le k$ in $G$, a contradiction.
+\end{proof}
+
+By \cite[Theorem 1.1]{SD} the path has the smallest $\rho(T^k)$ among all trees with $n$ vertices. So Lemma~\ref{lem:second}
+says that $D_n$ has the second smallest value if $n\ge k+3$.
+
+\section{Open questions}\label{sec:open}
+
+Theorem~\ref{thm:trees} answers only one part of Question 5.3 in \cite{SD}. Which trees with $n$ vertices and diameter $d$
+have the smallest $\rho(T^k)$? The questions for given maximum degree, for given matching number and for the distance matrix
+are also open, as far as we know.
+
+\section{Programs}\label{sec:programs}
+
+Two programs accompany this paper as ancillary files. They are written in Python, need no other packages and share no code.
+Each of them runs for less than a minute. The proofs do not use them.
+
+The program \file{verify.py} starts from the definitions and compares spectral radii with fractions, without rounding
+errors. It checks the numbers in the proof of Theorem~\ref{thm:cycle} for $2\le k\le8$ and $n\le60$. For $2\le k\le5$ it
+checks Corollary~\ref{cor} for all unicyclic graphs with at most $9$ vertices, and Theorem~\ref{thm:trees} and
+Lemma~\ref{lem:second} for all trees with at most $11$ vertices.
+
+The program \file{second\_check.py} follows the proofs. It checks every step of the proof of Lemma~\ref{lem:compare} with
+fractions for $4\le d\le13$ and $2\le k\le5$. In floating point arithmetic it checks Lemmas~\ref{lem:reduction}
+and~\ref{lem:equation} for trees with up to $12$ vertices, and all moves in trees with up to $9$ vertices.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes
+full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{CLWM}
+Y. Chen, D. Li, Z. Wang, and J. Meng, $A_\alpha$-spectral radius of the second power of a graph, \emph{Appl. Math. Comput.}
+\textbf{359} (2019), 418-425. \href{https://doi.org/10.1016/j.amc.2019.04.077}{doi:10.1016/j.amc.2019.04.077}.
+
+\bibitem{FW}
+Y.-Z. Fan and L. Wang, The spectral radius of the square of graphs, preprint, 2014.
+\href{https://arxiv.org/abs/1404.7286}{arXiv:1404.7286}.
+
+\bibitem{GS}
+J. Guo and J. Shao, On the spectral radius of trees with fixed diameter, \emph{Linear Algebra Appl.} \textbf{413} (2006),
+131-147. \href{https://doi.org/10.1016/j.laa.2005.08.008}{doi:10.1016/j.laa.2005.08.008}.
+
+\bibitem{SD}
+Sangeetha C and J. Das, Extremal adjacency and distance spectral radii of graph powers, preprint, version 2,
+20 December 2026. \href{https://arxiv.org/abs/2611.29397v2}{arXiv:2611.29397v2}.
+
+\end{thebibliography}
+
+\end{document}

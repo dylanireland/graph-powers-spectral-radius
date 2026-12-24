@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The spectral radius of graph powers: two conjectures of Fan and Wang"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  Fan and Wang stated two conjectures on the spectral radius of the square of a graph in 2014. The first one compares the
+  cycle with a triangle to which a path is attached, the second one is about the largest value among all trees with given
+  order and diameter. This repository has a paper that proves both, also for all higher powers, and two programs that
+  check the statements on small graphs. Not peer reviewed. The programs are under the MIT License. The paper and the text
+  are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - spectral radius
+  - square of a graph
+  - graph power
+  - unicyclic graph
+  - tree
+  - diameter
