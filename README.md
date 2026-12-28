@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10476](https://hexagonmath.org/2612.10476).
 
 Take a connected network and connect every two points that are at most two steps apart. The result is called the
 square of the network. In 2014 Y.-Z. Fan and L. Wang [1] asked for which networks a certain number that belongs to
