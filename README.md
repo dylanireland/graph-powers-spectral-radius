@@ -78,7 +78,7 @@ for up to 5 steps.
     python3 second_check.py
 
 This takes less than half a minute, shares no code with the first program and follows the proof of the second
-conjecture step by step. Both programs run on GitHub after every change. They cover only small cases. That the
+conjecture step by step. They cover only small cases. That the
 statements hold for all sizes rests on the proofs, which do not use the programs.
 
 ## What stays open
